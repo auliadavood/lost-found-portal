@@ -1,0 +1,35 @@
+<div class="container mt-4">
+
+    <h2 class="mb-4">Lost & Found Items</h2>
+
+    <div class="card mb-3" *ngFor="let item of items">
+
+        <div class="card-body">
+
+            <h4>{{item.itemName}}</h4>
+
+            <p>{{item.description}}</p>
+
+            <p><b>Status:</b> {{item.status}}</p>
+
+            <p><b>Reporter:</b> {{item.reporterName}}</p>
+
+            <p><b>Contact:</b> {{item.contactInfo}}</p>
+
+            <button class="btn btn-primary me-2" [routerLink]="['/edit',item._id]">
+
+                Edit
+
+            </button>
+
+            <button class="btn btn-danger" (click)="deleteItem(item._id)">
+
+                Delete
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
